@@ -1,0 +1,18 @@
+ignore-empty-password
+font= "Fira Sans Semibold"
+
+clock
+timestr=%R
+datestr=%a, %e of %B
+
+image=~/.cache/current_wallpaper.jpg
+
+fade-in-1
+
+effect-pixelate=5
+
+indicator
+
+indicator-radius=300
+
+indicator-caps-lock
