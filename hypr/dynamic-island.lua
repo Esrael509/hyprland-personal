@@ -32,13 +32,13 @@ local function go(keys, arg)
 end
 
 go("SUPER + D", "toggle home")
-go("SUPER + SHIFT + A", "toggle volume")
-go("SUPER + SHIFT + M", "toggle media")
+go("SUPER + A", "toggle volume")
+go("SUPER + M", "toggle media")
 go("SUPER + N", "toggle notifications")
-go("SUPER + SHIFT + B", "toggle bluetooth")
+go("SUPER + B", "toggle bluetooth")
 go("SUPER + W", "toggle wifi")
 go("SUPER + K", "toggle kdeconnect")
-go("SUPER + SHIFT + V", "toggle clipboard")
+go("SUPER + V", "toggle clipboard")
 go("SUPER + SHIFT + W", "toggle wallpapers")
 
 -- Teclas multimedia (la isla muestra el OSD sola)
