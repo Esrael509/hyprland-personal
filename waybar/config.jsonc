@@ -1,0 +1,82 @@
+{
+  "layer": "top",
+  "position": "top",
+
+  "modules-left": [
+    "custom/launcher",
+    "clock#date",
+    "clock#time"
+  ],
+  "modules-center": [
+    "hyprland/workspaces"
+  ],
+  "modules-right": [
+    "memory",
+    "battery",
+    "tray",
+    "custom/notification",
+    "custom/power"
+  ],
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "urgent": "",
+      "active": "",
+      "default": ""
+    }
+  },
+
+  "custom/launcher": {
+    "format": "",
+    "on-click": "~/.config/rofi/themes/launcher.sh"
+  },
+
+  "custom/updates": {
+    "exec": "checkupdates 2>/dev/null | wc -l",
+    "interval": 86400,
+    "format": " {}",
+    "on-click": "kitty -e pacman -Syu",
+    "signal": 8
+  },
+
+  "memory": {
+    "interval": 30,
+    "format": " {percentage}%",
+    "on-click": "kitty --class floating-htop -e htop"
+  },
+
+  "clock#date": {
+    "format": "{:%b %d}",
+    "on-click": "kitty --class floating-calcurse -e calcurse"
+  },
+
+  "clock#time": {
+    "format": "{:%I:%M %p}",
+    "on-click": "kitty --class floating-clock -e peaclock"
+  },
+
+  "tray": {
+    "spacing": 10
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "on-click": "~/.config/rofi/themes/powermenu.sh"
+  },
+
+  "battery": {
+    "interval": 60,
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "  {capacity}%",
+    "format-alt": "{time} {icon}",
+    "format-full": " {capacity}%",
+    "format-icons": [" ", " ", " "]
+  }
+}
+

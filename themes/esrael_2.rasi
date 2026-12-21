@@ -1,0 +1,144 @@
+/* Rofi estilo HyDE "style 4", con pywal (imagen única continua)
+   Basado en hyprdots (prasanthrangan) */
+
+configuration {
+    modes:                "drun,filebrowser,window,run";
+    show-icons:           true;
+    display-drun:         "";
+    display-filebrowser:  "";
+    display-window:       "";
+    display-run:          "";
+    drun-display-format:  "{name}";
+    window-format:        "{w}{t}";
+    font:                 "JetBrainsMono Nerd Font 10";
+    icon-theme:           "Papirus-Dark";
+}
+
+/* Generado por launcher.sh: main-bg, main-fg, main-br, select-bg, select-fg, wall-img */
+@import "~/.cache/wal/rofi-hyde.rasi"
+
+* {
+    background-color: transparent;
+    text-color:       @main-fg;
+}
+
+window {
+    height:           21em;
+    width:            32em;
+    transparency:     "real";
+    cursor:           "default";
+    spacing:          0em;
+    padding:          0em;
+    border:           3px;
+    border-color:     @main-br;
+    border-radius:    24px;
+    background-color: transparent;
+}
+
+mainbox {
+    spacing:          0em;
+    padding:          0em;
+    orientation:      horizontal;
+    children:         [ "inputbar", "mode-switcher", "listbox" ];
+    background-image: @wall-img;
+    border-radius:    21px;
+}
+
+/* Franja izquierda vacía para mostrar el fondo continuo (escribir filtra igual) */
+inputbar {
+    width:            5em;
+    children:         [ "entry" ];
+    background-color: transparent;
+}
+
+entry {
+    enabled:          false;
+}
+
+mode-switcher {
+    orientation:      vertical;
+    width:            4.6em;
+    spacing:          0.7em;
+    padding:          3em 0.7em;
+    background-color: transparent;
+}
+
+button {
+    cursor:           pointer;
+    border-radius:    3em;
+    background-color: @main-bg;
+    text-color:       @main-fg;
+}
+
+button selected {
+    background-color: @select-bg;
+    text-color:       @select-fg;
+}
+
+listbox {
+    spacing:          0em;
+    padding:          0.5em;
+    children:         [ "dummy", "listview", "dummy" ];
+    background-color: transparent;
+}
+
+dummy {
+    background-color: transparent;
+}
+
+listview {
+    spacing:          0.15em;
+    padding:          0.6em;
+    columns:          1;
+    lines:            7;
+    cycle:            true;
+    dynamic:          true;
+    scrollbar:        false;
+    border:           0px;
+    expand:           false;
+    fixed-height:     true;
+    background-color: @main-bg;
+    border-radius:    20px;
+}
+
+element {
+    spacing:          0.8em;
+    padding:          0.35em 0.65em;
+    cursor:           pointer;
+    border-radius:    18px;
+}
+
+element normal.normal, element alternate.normal,
+element normal.active, element alternate.active,
+element normal.urgent, element alternate.urgent {
+    background-color: transparent;
+    text-color:       @main-fg;
+}
+
+element selected.normal, element selected.active, element selected.urgent {
+    background-color: @select-bg;
+    text-color:       @select-fg;
+}
+
+element-icon {
+    size:             1.8em;
+    cursor:           inherit;
+}
+
+element-text {
+    vertical-align:   0.5;
+    cursor:           inherit;
+    text-color:       inherit;
+}
+
+error-message {
+    background-color: @main-bg;
+    border-radius:    18px;
+    padding:          1em;
+    children:         [ "textbox" ];
+}
+
+textbox {
+    vertical-align:   0.5;
+    horizontal-align: 0.5;
+}

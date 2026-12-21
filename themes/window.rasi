@@ -1,0 +1,115 @@
+@import "~/.cache/wal/colors-rofi-dark.rasi"
+
+* {
+    //font: "JetBrainsMono Nerd Font 12";
+    font: "ttf jetbrains mono nerd 12";
+    bg: rgba (10, 12, 15, 85%);
+    bg-alt: rgba (20, 24, 28, 75%);
+
+    fg: @foreground;
+    fg-alt: #a0a0a0;
+
+    accent: @selected-normal-background;
+
+    border-radius: 24px;
+
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+window {
+    transparency: "real";
+    location: center;
+    anchor: center;
+
+    width: 520px; 
+
+    border: 2px;
+    border-color: @accent;
+
+    border-radius: 24px;
+
+    background-color: @bg;
+
+    padding: 28px;
+}
+
+mainbox {
+    background-color: transparent;
+    spacing: 18px;
+}
+
+inputbar {
+    background-color: @bg-alt;
+
+    border-radius: 18px;
+
+    padding: 14px;
+    spacing: 12px;
+}
+
+/*prompt {
+    enabled: true;
+    text-color: @accent;
+    background-color: inherit;
+    padding: 0px;
+}*/
+
+entry {
+    placeholder: "Busca Y Encontrarás...";
+    placeholder-color: @fg-alt;
+
+    background-color: inherit;
+    text-color: @fg;
+}
+
+listview {
+    columns: 1;
+    lines: 5;
+
+    spacing: 12px;
+    cycle: true;
+    dynamic: true;
+
+    scrollbar: false;
+
+    background-color: transparent;
+}
+
+element {
+    background-color: @bg-alt;
+
+    border-radius: 18px;
+
+    padding: 8px;
+    spacing: 6px;
+}
+
+element normal.normal {
+    background-color: @bg-alt;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color: #000000;
+}
+
+element-icon {
+    size: 60px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+message {
+    background-color: transparent;
+}
+
+textbox {
+    text-color: @foreground;
+}

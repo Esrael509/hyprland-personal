@@ -1,0 +1,36 @@
+@import url("file:///home/esrael/.cache/wal/colors-waybar.css");
+
+* {
+    border: none;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+/* TODOS LOS MÓDULOS */
+
+#custom-launcher,
+#custom-updates,
+#memory,
+#workspaces,
+#clock,
+#tray,
+#custom-power {
+    background: alpha(@background, 0.85);
+
+    color: @foreground;
+
+    border-radius: 16px;
+
+    padding: 0px 12px;
+
+    margin-top: 4px;
+    margin-bottom: 4px;
+
+    margin-left: 4px;
+    margin-right: 4px;
+}

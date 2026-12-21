@@ -1,0 +1,95 @@
+@import "~/.cache/wal/colors-rofi-dark.rasi"
+
+* {
+    font: "JetBrainsMono Nerd Font 13";
+
+    bg: rgba (0, 0, 0, 50%); 
+    bg-alt: rgba (255, 255, 255, 12%);
+
+    fg: @foreground;
+    fg-alt: rgba (255, 255, 255, 45%);
+
+    accent: @selected-normal-background;
+
+    background-color: transparent;
+}
+
+window {
+    transparency: "real";
+
+    location: center;
+    anchor: center;
+
+    width: 700px;
+
+    border: 2px;
+    border-color: @accent;
+
+    border-radius: 30px;
+
+    background-color: @bg;
+
+    padding: 26px;
+}
+
+mainbox {
+    spacing: 20px;
+    background-color: transparent;
+}
+
+inputbar {
+    enabled: false;
+}
+
+listview {
+    columns: 5;
+    lines: 1;
+
+    spacing: 20px;
+
+    scrollbar: false;
+
+    background-color: transparent;
+}
+
+element {
+    orientation: vertical;
+
+    border-radius: 24px;
+
+    padding: 18px;
+
+    spacing: 10px;
+
+    background-color: @bg-alt;
+
+    children: [ element-icon, element-text ];
+
+    vertical-align: 0.5;
+    horizontal-align: 0.5;
+}
+
+element normal.normal {
+    background-color: @bg-alt;
+    text-color: @foreground;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color: #000000;
+}
+
+element-icon {
+    size: 80px;
+    color: @foreground;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+
+    font: "JetBrainsMono Nerd Font 10";
+
+    text-color: @foreground;
+}
