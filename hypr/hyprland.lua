@@ -17,6 +17,7 @@
 -- de un if/else, así que SIEMPRE se usaban los colores de respaldo. Ahora se
 -- lee el archivo y se extraen las variables `$colorN = rgb(...)`/`rgba(...)`.
 --
+require("spotlight")
 require("dynamic-island")
 local function hex_to_argb(value)
     if not value then return nil end
