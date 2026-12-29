@@ -10,7 +10,7 @@ Luego añade `source = ~/.config/hypr/dynamic-island.conf` a tu hyprland.conf.
 ## Uso
 - Clic en la píldora: panel principal. Clic derecho: notificaciones. Clic central: play/pausa.
 - Rueda sobre la píldora: volumen. Esc o clic fuera: cerrar.
-- Atajos (editables en dynamic-island.conf): Super+D/A/M/N/B/W/K/V y Super+Shift+W.
+- Atajos (editables en dynamic-island.lua): Super+D inicio, Super+N notificaciones, Super+W wifi, Super+K KDE Connect, Super+Shift+A volumen / M música / B bluetooth / V portapapeles / W wallpapers.
 - IPC: `qs -c dynamic-island ipc call island toggle <home|volume|media|notifications|bluetooth|wifi|brightness|kdeconnect|clipboard|wallpapers>`
 
 ## Personalizar

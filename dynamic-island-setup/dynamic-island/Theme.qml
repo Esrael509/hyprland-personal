@@ -15,9 +15,14 @@ Singleton {
     property color danger: "#f28b82"
     property string wallpaper: ""
 
-    readonly property color surface: Qt.tint(bg, Qt.rgba(fg.r, fg.g, fg.b, 0.07))
-    readonly property color surfaceHi: Qt.tint(bg, Qt.rgba(fg.r, fg.g, fg.b, 0.15))
-    readonly property color muted: Qt.rgba(fg.r, fg.g, fg.b, 0.55)
+    // Glass: panels are translucent pywal background; cards are light overlays on top of it
+    readonly property color glass: Qt.rgba(bg.r, bg.g, bg.b, Config.glassOpacity)
+    readonly property color glassEdge: Qt.rgba((fg.r + primary.r) / 2, (fg.g + primary.g) / 2, (fg.b + primary.b) / 2, 0.30)
+    readonly property color sheen: Qt.rgba(fg.r, fg.g, fg.b, 0.13)
+
+    readonly property color surface: Qt.rgba(fg.r, fg.g, fg.b, 0.08)
+    readonly property color surfaceHi: Qt.rgba(fg.r, fg.g, fg.b, 0.16)
+    readonly property color muted: Qt.rgba(fg.r, fg.g, fg.b, 0.62)
     readonly property color outline: Qt.rgba(primary.r, primary.g, primary.b, 0.35)
 
     function apply(txt) {

@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# qs-glass — control the glass launcher, power menu and music card
+#
+#   qs-glass daemon                 start the shell (put this in Hyprland autostart)
+#   qs-glass launcher [toggle|open|close]
+#   qs-glass power    [toggle|open|close]
+#   qs-glass music    [toggle|open|close|pin|playpause|next|previous]
+#
+# The action defaults to "toggle". If the daemon is not running it is started first.
+
+DIR=""
+for d in "${QS_GLASS_DIR:-}" "$HOME/.local/share/quickshell-glass" /usr/share/quickshell-glass; do
+    if [ -n "$d" ] && [ -f "$d/shell.qml" ]; then DIR="$d"; break; fi
+done
+[ -n "$DIR" ] || { echo "qs-glass: shell.qml not found (is it installed?)" >&2; exit 1; }
+
+QS="$(command -v qs || command -v quickshell)" || { echo "qs-glass: quickshell is not installed" >&2; exit 1; }
+
+usage() {
+    echo "usage: qs-glass daemon | launcher|power|music [action]" >&2
+    exit 2
+}
+
+target="${1:-}"
+fn="${2:-toggle}"
+
+case "$target" in
+    daemon) exec "$QS" -p "$DIR" --no-duplicate ;;
+    launcher|power) case "$fn" in toggle|open|close) ;; *) usage ;; esac ;;
+    music) case "$fn" in toggle|open|close|pin|playpause|next|previous) ;; *) usage ;; esac ;;
+    *) usage ;;
+esac
+
+call() { "$QS" -p "$DIR" ipc call "$target" "$fn" >/dev/null 2>&1; }
+
+if call; then exit 0; fi
+
+# Not running yet: start it, then retry for up to 3 seconds
+setsid -f "$QS" -p "$DIR" --no-duplicate >/dev/null 2>&1
+for _ in $(seq 1 30); do
+    sleep 0.1
+    call && exit 0
+done
+echo "qs-glass: could not reach the shell (run 'qs-glass daemon' in a terminal to see errors)" >&2
+exit 1

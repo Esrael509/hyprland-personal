@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# qs-spotlight — control the Quickshell Spotlight launcher
+#
+#   qs-spotlight daemon         start the launcher process (put this in Hyprland autostart)
+#   qs-spotlight toggle         open / close
+#   qs-spotlight open | close
+#   qs-spotlight query "cb "    open with text already typed (e.g. clipboard mode)
+#
+# If the daemon is not running, toggle/open/query start it first.
+
+DIR=""
+for d in "${QS_SPOTLIGHT_DIR:-}" "$HOME/.local/share/quickshell-spotlight" /usr/share/quickshell-spotlight; do
+    if [ -n "$d" ] && [ -f "$d/shell.qml" ]; then DIR="$d"; break; fi
+done
+[ -n "$DIR" ] || { echo "qs-spotlight: shell.qml not found (is it installed?)" >&2; exit 1; }
+
+QS="$(command -v qs || command -v quickshell)" || { echo "qs-spotlight: quickshell is not installed" >&2; exit 1; }
+
+call() { "$QS" -p "$DIR" ipc call spotlight "$@" >/dev/null 2>&1; }
+
+cmd="${1:-toggle}"
+case "$cmd" in
+    daemon) exec "$QS" -p "$DIR" --no-duplicate ;;
+    toggle|open|close) fn="$cmd"; args=() ;;
+    query) fn="openWith"; args=("${2:-}") ;;
+    *) echo "usage: qs-spotlight [daemon|toggle|open|close|query TEXT]" >&2; exit 2 ;;
+esac
+
+if call "$fn" "${args[@]}"; then exit 0; fi
+
+# Not running yet: start it, then retry for up to 3 seconds
+setsid -f "$QS" -p "$DIR" --no-duplicate >/dev/null 2>&1
+for _ in $(seq 1 30); do
+    sleep 0.1
+    call "$fn" "${args[@]}" && exit 0
+done
+echo "qs-spotlight: could not reach the launcher (run 'qs-spotlight daemon' in a terminal to see errors)" >&2
+exit 1

@@ -32,13 +32,13 @@ local function go(keys, arg)
 end
 
 go("SUPER + D", "toggle home")
-go("SUPER + A", "toggle volume")
-go("SUPER + M", "toggle media")
+go("SUPER + SHIFT + A", "toggle volume")
+go("SUPER + SHIFT + M", "toggle media")
 go("SUPER + N", "toggle notifications")
-go("SUPER + B", "toggle bluetooth")
+go("SUPER + SHIFT + B", "toggle bluetooth")
 go("SUPER + W", "toggle wifi")
 go("SUPER + K", "toggle kdeconnect")
-go("SUPER + V", "toggle clipboard")
+go("SUPER + SHIFT + V", "toggle clipboard")
 go("SUPER + SHIFT + W", "toggle wallpapers")
 
 -- Teclas multimedia (la isla muestra el OSD sola)
@@ -51,3 +51,13 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -c backlight set
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd(island .. " playpause"), { locked = true })
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd(island .. " next"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd(island .. " previous"), { locked = true })
+
+-- Glass: real blur behind the island (needs decoration.blur enabled, which is the default).
+-- The island draws a translucent background; ignore_alpha keeps the empty part of its
+-- window (fully transparent) from being blurred.
+hl.layer_rule({
+    name = "dynamic-island-glass",
+    match = { namespace = "dynamic-island" },
+    blur = true,
+    ignore_alpha = 0.2,
+})

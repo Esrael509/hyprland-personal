@@ -1,0 +1,36 @@
+# Maintainer: you <you@example.com>
+pkgname=quickshell-spotlight
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Spotlight-style launcher for Hyprland, built with Quickshell and themed by pywal'
+arch=('any')
+url='https://example.com/quickshell-spotlight'
+license=('MIT')
+depends=('quickshell' 'qt6-declarative' 'qt6-wayland' 'wl-clipboard' 'xdg-utils'
+         'ttf-jetbrains-mono-nerd' 'ttf-nerd-fonts-symbols')
+optdepends=('fd: fast file search'
+            'cliphist: clipboard history (cb <text>)'
+            'python-pywal: wallpaper-driven colours'
+            'hyprland: window manager this was designed for'
+            'hyprlock: used by the "Lock Screen" action')
+# build.sh creates this tarball next to the PKGBUILD
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+
+    # The Quickshell config
+    install -dm755 "$pkgdir/usr/share/$pkgname"
+    cp -r shell/. "$pkgdir/usr/share/$pkgname/"
+    chmod 755 "$pkgdir/usr/share/$pkgname/scripts/"*.sh
+
+    # Launcher command
+    install -Dm755 bin/qs-spotlight "$pkgdir/usr/bin/qs-spotlight"
+
+    # Hyprland examples (Lua and hyprlang) pointing at /usr/bin
+    for f in spotlight.lua spotlight.conf; do
+        install -Dm644 /dev/null "$pkgdir/usr/share/$pkgname/examples/$f"
+        sed 's#@BIN@#/usr/bin/qs-spotlight#g' "hypr/$f" > "$pkgdir/usr/share/$pkgname/examples/$f"
+    done
+}

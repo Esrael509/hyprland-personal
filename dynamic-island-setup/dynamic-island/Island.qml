@@ -154,9 +154,9 @@ Item {
         width: root.sizeFor(root.mode).width
         height: root.sizeFor(root.mode).height
         radius: Config.radius
-        color: Theme.bg
+        color: Theme.glass
         border.width: 1
-        border.color: Theme.outline
+        border.color: Theme.glassEdge
         clip: true
 
         Behavior on width  { NumberAnimation { duration: 440; easing.type: Easing.OutBack; easing.overshoot: 0.9 } }
@@ -165,6 +165,11 @@ Item {
         Behavior on anchors.bottomMargin { NumberAnimation { duration: 320; easing.type: Easing.OutCubic } }
 
         HoverHandler { id: bodyHover }
+
+        Glass {
+            anchors.fill: parent
+            radius: body.radius
+        }
 
         // Clics sobre la isla cuando está compacta o mostrando un aviso
         MouseArea {

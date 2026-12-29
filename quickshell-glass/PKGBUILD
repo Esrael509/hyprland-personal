@@ -1,0 +1,33 @@
+# Maintainer: you <you@example.com>
+pkgname=quickshell-glass
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Glass app launcher, power menu and music card for Hyprland, built with Quickshell and themed by pywal'
+arch=('any')
+url='https://example.com/quickshell-glass'
+license=('MIT')
+depends=('quickshell' 'qt6-declarative' 'qt6-wayland' 'xdg-utils'
+         'ttf-jetbrains-mono-nerd' 'ttf-nerd-fonts-symbols')
+optdepends=('python-pywal: wallpaper-driven colours'
+            'hyprland: window manager this was designed for'
+            'hyprlock: used by the "Lock" action')
+# build.sh creates this tarball next to the PKGBUILD
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+
+    # The Quickshell config
+    install -dm755 "$pkgdir/usr/share/$pkgname"
+    cp -r shell/. "$pkgdir/usr/share/$pkgname/"
+
+    # Launcher command
+    install -Dm755 bin/qs-glass "$pkgdir/usr/bin/qs-glass"
+
+    # Hyprland examples (Lua and hyprlang) pointing at /usr/bin
+    for f in glass.lua glass.conf; do
+        install -Dm644 /dev/null "$pkgdir/usr/share/$pkgname/examples/$f"
+        sed 's#@BIN@#/usr/bin/qs-glass#g' "hypr/$f" > "$pkgdir/usr/share/$pkgname/examples/$f"
+    done
+}
